@@ -8,7 +8,7 @@ export const GetAllTodo = async ():Promise<Todo[]> => {
     }
 
     const todos = respons.data.map((todo) => {
-        return new Todo(todo.id, todo.title, todo.done, todo.created_at);
+        return Todo.newTodo(todo.id, todo.title, todo.done, todo.created_at);
     })
 
     return todos;
