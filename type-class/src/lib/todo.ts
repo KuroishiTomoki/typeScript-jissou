@@ -1,10 +1,15 @@
+import { Todo } from "../domain/todo";
 import { supabase } from "../util/supabase"
 
-export const GetAllTodo = async () => {
+export const GetAllTodo = async ():Promise<Todo[]> => {
     const respons = await supabase.from("todo").select("*");
     if(respons.error){
         throw new Error(respons.error.message);
     }
 
-    console.log(respons.data);
+    const todos = respons.data.map((todo) => {
+        return new Todo(todo.id, todo.title, todo.done, todo.create_at);
+    })
+
+    return todos;
 }
