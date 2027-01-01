@@ -1,7 +1,11 @@
-/** @type {import('jest').Config} */
 export default {
-  testEnvironment: "node",
+  preset: "ts-jest",
+  testEnvironment: "jsdom",
+  setupFilesAfterEnv: ["./jest.setup.ts"],
   transform: {
-    "^.+\\.tsx?$": ["ts-jest", { tsconfig: "tsconfig.jest.json" }],
+    "^.+\\.(ts|tsx)$": ["ts-jest", { tsconfig: "tsconfig.jest.json" }],
+  },
+  moduleNameMapper: {
+    "\\.(css|less)$": "identity-obj-proxy",
   },
 };

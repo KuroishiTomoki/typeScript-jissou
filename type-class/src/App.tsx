@@ -1,5 +1,4 @@
 
-import { Button } from '@chakra-ui/react'
 import './App.css'
 import { useEffect, useState } from 'react'
 import { GetAllTodo } from './lib/todo';
@@ -10,19 +9,26 @@ import { Table } from "@chakra-ui/react"
 function App() {
 
   const [todos, setTodos] = useState<Todo[]>([]);
+  const [loading, setLoading] = useState<boolean>(true);
 
   useEffect(() => {
     const getAllTodos = async() => {
       const todos = await GetAllTodo();
       setTodos(todos);
       console.log(todos);
+      setLoading(false);
     }
 
     getAllTodos();
   }, []);
 
+  if(loading){
+    return <div>Loading...</div>
+  }
+
   return (
     <>
+      <h1 data-testid="title">Todo List</h1>
       <Table.Root>
         <Table.Header>
           <Table.Row>
