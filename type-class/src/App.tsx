@@ -29,7 +29,7 @@ function App() {
   return (
     <>
       <h1 data-testid="title">Todo List</h1>
-      <Table.Root>
+      <Table.Root data-testid="table">
         <Table.Header>
           <Table.Row>
             <Table.ColumnHeader>Title</Table.ColumnHeader>
